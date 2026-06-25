@@ -3,15 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Selamat Ulang Tahun, Mawar</title>
+    <title>Kartu Ulang Tahun Mawar Merah</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="icon" type="icon" href="favicon_io/favicon.ico">
     <style>
         body { 
             font-family: 'Poppins', sans-serif; 
-            background-color: #fff1f2; /* Rose 50 */
-            color: #4c0519; /* Rose 950 */
+            background-color: #fff1f2; 
+            color: #4c0519; 
             scroll-behavior: smooth; 
         }
         .heading-font { font-family: 'Playfair Display', serif; }
@@ -48,14 +47,12 @@
 </head>
 <body class="overflow-x-hidden min-h-screen">
 
-    <!-- Audio Tag -->
     <audio id="bg-music" loop>
         <source src="Nadin Amizah - Semua Aku Dirayakan (Official Lyric Video).mp3" type="audio/mpeg">
     </audio>
 
     <!-- Halaman 1 -->
     <div id="page-1" class="page-transition min-h-screen flex flex-col items-center justify-center p-6 text-center">
-        <!-- Foto Polaroid Utama -->
         <div class="polaroid-3d w-64 md:w-80 mb-8">
             <div class="w-full aspect-[3/4] bg-rose-100 overflow-hidden">
                 <img src="img/Main.JPG" alt="Portrait" class="w-full h-full object-cover">
@@ -65,12 +62,10 @@
         <h1 class="heading-font text-4xl text-rose-900">Selamat Ulang Tahun</h1>
         <p class="text-rose-600 mt-2">Amelya Mawardhani</p>
         
-        <!-- Tombol Buka Surat -->
-        <button id="nav-btn" class="mt-8 px-8 py-3 bg-rose-500 hover:bg-rose-600 text-white transition-all duration-300 rounded-full font-semibold shadow-lg shadow-rose-200 hover:scale-105 active:scale-95">
+        <button id="nav-btn-to-2" class="mt-8 px-8 py-3 bg-rose-500 hover:bg-rose-600 text-white transition-all duration-300 rounded-full font-semibold shadow-lg shadow-rose-200 hover:scale-105 active:scale-95">
             Posss 💌
         </button>
 
-        <!-- Tombol Musik Baru -->
         <button id="music-btn" class="mt-6 px-6 py-2 bg-white text-rose-600 border border-rose-200 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:bg-rose-50 flex items-center gap-2">
             <span id="music-icon">🎵</span>
             <span id="music-text">Museeeekkkk</span>
@@ -78,7 +73,12 @@
     </div>
 
     <!-- Halaman 2 -->
-    <div id="page-2" class="page-transition hidden min-h-screen p-6 py-20 flex flex-col items-center">
+    <div id="page-2" class="page-transition hidden min-h-screen p-6 py-10 flex flex-col items-center">
+        <!-- Tombol Kembali -->
+        <button id="nav-btn-to-1" class="mb-8 px-6 py-2 bg-rose-100 hover:bg-rose-200 text-rose-800 transition-all duration-300 rounded-full font-medium flex items-center gap-2">
+            <span>←</span> Pulang ke tempat datang
+        </button>
+
         <div class="max-w-xl w-full bg-white p-10 rounded-2xl border border-rose-100 shadow-xl shadow-rose-100 text-center mb-20">
             <h2 class="heading-font text-3xl text-rose-800 mb-6">Hai Mawar,</h2>
             <p class="text-rose-700 leading-relaxed italic text-lg">
@@ -90,10 +90,8 @@
             </div>
         </div>
         
-        <!-- Galeri -->
         <h2 class="heading-font text-3xl text-rose-800 mb-10">Abadikan Momen</h2>
-        <div class="grid grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-4xl">
-            <!-- 6 Polaroid Photos -->
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8 w-full max-w-4xl pb-20">
             <div class="polaroid-3d reveal-item w-full">
                 <div class="aspect-[3/4] w-full bg-rose-100 overflow-hidden">
                     <img src="img/satu.JPG" class="w-full h-full object-cover">
@@ -128,23 +126,25 @@
     </div>
 
     <script>
-        // Navigasi
         const page1 = document.getElementById('page-1');
         const page2 = document.getElementById('page-2');
-        const navBtn = document.getElementById('nav-btn');
+        const btnTo2 = document.getElementById('nav-btn-to-2');
+        const btnTo1 = document.getElementById('nav-btn-to-1');
 
-        navBtn.addEventListener('click', () => {
-            page1.style.opacity = '0';
+        function switchPage(from, to) {
+            from.style.opacity = '0';
             setTimeout(() => {
-                page1.classList.add('hidden');
-                page2.classList.remove('hidden');
-                void page2.offsetWidth; 
-                page2.style.opacity = '1';
+                from.classList.add('hidden');
+                to.classList.remove('hidden');
+                void to.offsetWidth; 
+                to.style.opacity = '1';
                 window.scrollTo(0, 0);
             }, 800);
-        });
+        }
 
-        // Musik
+        btnTo2.addEventListener('click', () => switchPage(page1, page2));
+        btnTo1.addEventListener('click', () => switchPage(page2, page1));
+
         const music = document.getElementById('bg-music');
         const musicBtn = document.getElementById('music-btn');
         const musicIcon = document.getElementById('music-icon');
@@ -164,18 +164,13 @@
             isPlaying = !isPlaying;
         });
 
-        // Animasi Scroll
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('active');
             });
         }, { threshold: 0.1 });
 
-        document.querySelectorAll('.reveal-item').forEach(item => {
-            observer.observe(item);
-        });
+        document.querySelectorAll('.reveal-item').forEach(item => observer.observe(item));
     </script>
 </body>
 </html>
